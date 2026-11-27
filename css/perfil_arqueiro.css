@@ -1,0 +1,1466 @@
+
+/* =========================================================
+   CONFIGURAÇÕES GERAIS
+========================================================= */
+
+:root {
+    --cor-fundo-principal: #0b1118;
+    --cor-fundo-secundario: #111922;
+    --cor-fundo-cartao: #151e28;
+
+    --cor-dourado: #e7ad36;
+    --cor-dourado-claro: #ffc957;
+    --cor-dourado-escuro: #8f6420;
+
+    --cor-prata: #c5c9ce;
+    --cor-texto-principal: #f4f5f7;
+    --cor-texto-secundario: #b8c0ca;
+
+    --cor-borda: #414a54;
+    --cor-borda-dourada: #9c742d;
+
+    --sombra-cartao: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================================
+   RESET E ESTRUTURA BASE
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--cor-fundo-principal);
+    color: var(--cor-texto-principal);
+    min-height: 100vh;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+
+/* =========================================================
+   CABEÇALHO PRINCIPAL
+========================================================= */
+
+.cabecalho-principal {
+    width: 100%;
+    min-height: 76px;
+
+    background: rgba(9, 14, 20, 0.96);
+
+    border-bottom: 1px solid rgba(231, 173, 54, 0.18);
+
+    position: relative;
+    z-index: 20;
+}
+
+.container-cabecalho {
+    width: min(94%, 1500px);
+    min-height: 76px;
+
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 30px;
+}
+
+
+/* Identidade da plataforma */
+
+.identidade-plataforma {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    flex-shrink: 0;
+}
+
+.imagem-logo-plataforma {
+    width: 52px;
+    height: 52px;
+
+    object-fit: contain;
+}
+
+.nome-plataforma {
+    display: flex;
+    flex-direction: column;
+
+    color: var(--cor-dourado-claro);
+
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.05;
+}
+
+.nome-plataforma strong {
+    color: var(--cor-dourado);
+}
+
+
+/* Navegação */
+
+.navegacao-principal {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.item-navegacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 12px 18px;
+
+    border: 1px solid transparent;
+    border-radius: 12px;
+
+    color: var(--cor-texto-principal);
+
+    font-size: 15px;
+
+    transition:
+        background 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+.item-navegacao img {
+    width: 22px;
+    height: 22px;
+
+    object-fit: contain;
+}
+
+.item-navegacao:hover,
+.item-navegacao-ativo {
+    background: rgba(231, 173, 54, 0.08);
+
+    border-color: var(--cor-borda-dourada);
+
+    color: var(--cor-dourado-claro);
+}
+
+
+/* Botão entrar */
+
+.botao-entrar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 11px 18px;
+
+    border: 1px solid var(--cor-borda-dourada);
+    border-radius: 12px;
+
+    background: rgba(231, 173, 54, 0.04);
+
+    color: var(--cor-dourado-claro);
+
+    font-weight: 600;
+
+    transition: 0.25s ease;
+}
+
+.botao-entrar img {
+    width: 22px;
+    height: 22px;
+
+    object-fit: contain;
+}
+
+.botao-entrar:hover {
+    background: var(--cor-dourado);
+    color: #111111;
+
+    box-shadow: 0 0 18px rgba(231, 173, 54, 0.2);
+}
+
+
+/* =========================================================
+   BANNER DO PERFIL
+========================================================= */
+
+.banner-perfil-arqueiro {
+    min-height: 130px;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8, 13, 19, 0.95),
+            rgba(8, 13, 19, 0.65),
+            rgba(8, 13, 19, 0.2)
+        ),
+        url("../imagens/fundo_header.png");
+
+    background-size: cover;
+    background-position: center 45%;
+
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.conteudo-banner-perfil {
+    width: min(94%, 1500px);
+
+    min-height: 130px;
+
+    margin: 0 auto;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 15px;
+}
+
+
+/* Caminho de navegação */
+
+.caminho-navegacao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--cor-texto-secundario);
+
+    font-size: 13px;
+}
+
+.caminho-navegacao a:hover {
+    color: var(--cor-dourado-claro);
+}
+
+.separador-caminho {
+    color: var(--cor-dourado);
+}
+
+.pagina-atual {
+    color: var(--cor-dourado-claro);
+}
+
+
+/* Título do banner */
+
+.titulo-banner-perfil {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.icone-titulo-perfil {
+    width: 34px;
+    height: 34px;
+
+    object-fit: contain;
+}
+
+.titulo-banner-perfil h1 {
+    font-size: clamp(24px, 3vw, 34px);
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   CONTEÚDO PRINCIPAL
+========================================================= */
+
+.conteudo-principal-perfil {
+    width: min(94%, 1500px);
+
+    margin: 0 auto;
+
+    padding: 24px 0 45px;
+}
+
+
+/* =========================================================
+   RESUMO DO PERFIL
+========================================================= */
+
+.resumo-perfil-arqueiro {
+    display: grid;
+
+    grid-template-columns: 230px minmax(0, 1fr) auto;
+
+    gap: 28px;
+
+    align-items: center;
+
+    margin-bottom: 24px;
+}
+
+
+/* Foto de perfil */
+
+.container-foto-perfil {
+    width: 230px;
+    height: 245px;
+
+    border: 2px solid var(--cor-borda-dourada);
+    border-radius: 20px;
+
+    overflow: hidden;
+
+    background: var(--cor-fundo-cartao);
+
+    box-shadow: var(--sombra-cartao);
+}
+
+.foto-perfil-arqueiro {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 35%;
+
+    transition: transform 0.4s ease;
+}
+
+.container-foto-perfil:hover .foto-perfil-arqueiro {
+    transform: scale(1.04);
+}
+
+
+/* Informações da arqueira */
+
+.informacoes-principais-arqueiro {
+    min-width: 0;
+}
+
+.nome-arqueiro-perfil {
+    margin-bottom: 12px;
+
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 700;
+}
+
+
+/* Etiquetas */
+
+.identificacoes-arqueiro {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+}
+
+.etiqueta-modalidade,
+.etiqueta-equipe {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 8px 15px;
+
+    border: 1px solid var(--cor-borda-dourada);
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.etiqueta-modalidade {
+    background: rgba(231, 173, 54, 0.12);
+    color: var(--cor-dourado-claro);
+}
+
+.etiqueta-equipe {
+    background: rgba(190, 198, 207, 0.05);
+    border-color: var(--cor-borda);
+}
+
+.etiqueta-modalidade img,
+.etiqueta-equipe img {
+    width: 18px;
+    height: 18px;
+
+    object-fit: contain;
+}
+
+
+/* Frase pessoal */
+
+.frase-arqueiro-perfil {
+    margin-bottom: 24px;
+
+    color: var(--cor-texto-secundario);
+
+    font-size: 14px;
+    font-style: italic;
+}
+
+
+/* =========================================================
+   ESTATÍSTICAS GERAIS
+========================================================= */
+
+.estatisticas-gerais-arqueiro {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(130px, 1fr));
+
+    gap: 12px;
+}
+
+.cartao-estatistica-arqueiro {
+    min-height: 75px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 14px;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+
+    background: linear-gradient(
+        145deg,
+        #18212b,
+        #111820
+    );
+
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.cartao-estatistica-arqueiro:hover {
+    border-color: var(--cor-borda-dourada);
+    transform: translateY(-3px);
+}
+
+.cartao-estatistica-arqueiro > img {
+    width: 34px;
+    height: 34px;
+
+    object-fit: contain;
+}
+
+.conteudo-estatistica {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.valor-estatistica {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.descricao-estatistica {
+    color: var(--cor-texto-secundario);
+
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+
+/* Botão editar */
+
+.acoes-perfil-arqueiro {
+    align-self: start;
+}
+
+.botao-editar-perfil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 13px 18px;
+
+    border: 1px solid var(--cor-borda-dourada);
+    border-radius: 12px;
+
+    color: var(--cor-dourado-claro);
+
+    background: rgba(231, 173, 54, 0.05);
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    transition: 0.25s ease;
+}
+
+.botao-editar-perfil img {
+    width: 19px;
+    height: 19px;
+
+    object-fit: contain;
+}
+
+.botao-editar-perfil:hover {
+    background: var(--cor-dourado);
+    color: #111111;
+}
+
+
+/* =========================================================
+   NAVEGAÇÃO POR ABAS
+========================================================= */
+
+.navegacao-abas-perfil {
+    display: flex;
+    align-items: stretch;
+
+    width: 100%;
+
+    margin-bottom: 26px;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+
+    background: #151d26;
+
+    overflow: hidden;
+}
+
+.aba-perfil {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    flex: 1;
+
+    padding: 17px 15px;
+
+    color: var(--cor-texto-secundario);
+
+    font-weight: 600;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.aba-perfil img {
+    width: 23px;
+    height: 23px;
+
+    object-fit: contain;
+}
+
+.aba-perfil:hover {
+    background: rgba(231, 173, 54, 0.07);
+    color: var(--cor-dourado-claro);
+}
+
+.aba-perfil-ativa {
+    color: var(--cor-dourado-claro);
+
+    background: rgba(231, 173, 54, 0.08);
+}
+
+.aba-perfil-ativa::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 0;
+    left: 8%;
+    right: 8%;
+
+    height: 4px;
+
+    background: var(--cor-dourado-claro);
+
+    border-radius: 5px 5px 0 0;
+}
+
+
+/* =========================================================
+   CABEÇALHOS DAS SEÇÕES
+========================================================= */
+
+.cabecalho-secao-perfil {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    margin-bottom: 18px;
+}
+
+.cabecalho-secao-perfil > img {
+    width: 30px;
+    height: 30px;
+
+    object-fit: contain;
+}
+
+.cabecalho-secao-perfil h2 {
+    font-size: 23px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   HISTÓRICO DE COMPETIÇÕES
+========================================================= */
+
+.conteudo-historico-perfil {
+    display: grid;
+
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+
+    gap: 28px;
+
+    align-items: start;
+}
+
+.lista-competicoes-arqueiro {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+/* Cartão de competição */
+
+.cartao-competicao-arqueiro {
+    display: grid;
+
+    grid-template-columns: 110px minmax(0, 1fr) 90px 35px;
+
+    align-items: center;
+
+    gap: 15px;
+
+    min-height: 82px;
+
+    padding: 8px;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+
+    background: linear-gradient(
+        145deg,
+        #18212b,
+        #111820
+    );
+
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.cartao-competicao-arqueiro:hover {
+    border-color: var(--cor-borda-dourada);
+    transform: translateY(-2px);
+}
+
+.imagem-competicao-arqueiro {
+    width: 110px;
+    height: 66px;
+
+    border-radius: 9px;
+
+    object-fit: cover;
+    object-position: center;
+}
+
+
+/* Informações do torneio */
+
+.informacoes-competicao-arqueiro {
+    min-width: 0;
+}
+
+.informacoes-competicao-arqueiro h3 {
+    margin-bottom: 9px;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.detalhes-competicao-arqueiro {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.categoria-competicao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 5px 10px;
+
+    border: 1px solid var(--cor-borda-dourada);
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    color: var(--cor-dourado-claro);
+    background: rgba(231, 173, 54, 0.08);
+}
+
+.categoria-competicao.combate {
+    border-color: #9a4949;
+
+    color: #ffaaaa;
+
+    background: rgba(180, 50, 50, 0.12);
+}
+
+.data-competicao {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    color: var(--cor-texto-secundario);
+
+    font-size: 12px;
+}
+
+.data-competicao img {
+    width: 16px;
+    height: 16px;
+
+    object-fit: contain;
+}
+
+
+/* Resultado da competição */
+
+.resultado-competicao-arqueiro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 5px;
+}
+
+.posicao-competicao {
+    color: var(--cor-dourado-claro);
+
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.pontuacao-competicao {
+    color: var(--cor-dourado);
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.botao-detalhes-competicao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 35px;
+
+    border-radius: 8px;
+
+    color: var(--cor-texto-principal);
+
+    font-size: 28px;
+
+    transition:
+        background 0.25s ease,
+        color 0.25s ease;
+}
+
+.botao-detalhes-competicao:hover {
+    background: rgba(231, 173, 54, 0.12);
+    color: var(--cor-dourado-claro);
+}
+
+
+/* =========================================================
+   PAINEL SOBRE A ARQUEIRA
+========================================================= */
+
+.painel-sobre-arqueiro {
+    padding: 16px;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #151e28,
+        #10171f
+    );
+}
+
+.cabecalho-painel-arqueiro {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    padding-bottom: 14px;
+
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.cabecalho-painel-arqueiro img {
+    width: 27px;
+    height: 27px;
+
+    object-fit: contain;
+}
+
+.cabecalho-painel-arqueiro h2 {
+    font-size: 18px;
+}
+
+
+/* Lista de informações */
+
+.lista-informacoes-arqueiro {
+    display: flex;
+    flex-direction: column;
+}
+
+.linha-informacao-arqueiro {
+    display: grid;
+
+    grid-template-columns: 25px minmax(0, 1fr) auto;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 13px 0;
+
+    border-bottom: 1px solid rgba(65, 74, 84, 0.65);
+}
+
+.linha-informacao-arqueiro:last-child {
+    border-bottom: none;
+    padding-bottom: 3px;
+}
+
+.linha-informacao-arqueiro img {
+    width: 23px;
+    height: 23px;
+
+    object-fit: contain;
+}
+
+.rotulo-informacao {
+    color: var(--cor-texto-secundario);
+
+    font-size: 13px;
+}
+
+.valor-informacao {
+    color: var(--cor-texto-principal);
+
+    font-size: 13px;
+    font-weight: 500;
+
+    text-align: right;
+}
+
+
+/* =========================================================
+   ÚLTIMO RESULTADO
+========================================================= */
+
+.secao-ultimo-resultado {
+    margin-top: 30px;
+    padding-top: 25px;
+
+    border-top: 1px solid var(--cor-borda);
+}
+
+.cartao-detalhes-ultimo-resultado {
+    padding: 20px;
+
+    border: 1px solid var(--cor-borda-dourada);
+    border-radius: 15px;
+
+    background: linear-gradient(
+        145deg,
+        #151e28,
+        #10171f
+    );
+}
+
+
+/* Cabeçalho do resultado */
+
+.cabecalho-ultimo-resultado {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.cabecalho-ultimo-resultado h3 {
+    font-size: 20px;
+}
+
+
+/* Conteúdo do resultado */
+
+.conteudo-ultimo-resultado {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 1.2fr);
+
+    gap: 22px;
+
+    align-items: center;
+}
+
+
+/* Resumo da pontuação */
+
+.resumo-pontuacao-resultado {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.bloco-pontuacao-total,
+.bloco-estatistica-resultado {
+    min-height: 95px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    padding: 12px;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 13px;
+
+    background: rgba(190, 198, 207, 0.04);
+
+    text-align: center;
+}
+
+.bloco-pontuacao-total strong {
+    color: var(--cor-dourado-claro);
+
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.bloco-pontuacao-total strong span {
+    font-size: 19px;
+}
+
+.bloco-pontuacao-total > span,
+.bloco-estatistica-resultado > span {
+    color: var(--cor-texto-secundario);
+
+    font-size: 12px;
+}
+
+.bloco-estatistica-resultado {
+    display: grid;
+
+    grid-template-columns: 25px auto;
+    grid-template-rows: auto auto;
+
+    justify-content: center;
+    align-content: center;
+
+    column-gap: 8px;
+}
+
+.bloco-estatistica-resultado img {
+    width: 25px;
+    height: 25px;
+
+    object-fit: contain;
+}
+
+.bloco-estatistica-resultado strong {
+    font-size: 24px;
+}
+
+.bloco-estatistica-resultado > span {
+    grid-column: 1 / -1;
+}
+
+
+/* Pontuação por série */
+
+.pontuacao-por-serie h4 {
+    margin-bottom: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.lista-pontuacao-series {
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 11px;
+
+    overflow: hidden;
+}
+
+.cartao-serie-pontuacao {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 13px 7px;
+
+    background: rgba(190, 198, 207, 0.04);
+
+    border-right: 1px solid var(--cor-borda);
+
+    text-align: center;
+}
+
+.cartao-serie-pontuacao:last-child {
+    border-right: none;
+}
+
+.cartao-serie-pontuacao span {
+    color: var(--cor-texto-secundario);
+
+    font-size: 12px;
+}
+
+.cartao-serie-pontuacao strong {
+    color: var(--cor-dourado-claro);
+
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   RODAPÉ
+========================================================= */
+
+.rodape-principal {
+    position: relative;
+
+    width: 100%;
+
+    padding: 35px 0;
+
+    border-top: 1px solid var(--cor-borda);
+
+    background: linear-gradient(
+        120deg,
+        #080d13,
+        #111922
+    );
+
+    overflow: hidden;
+}
+
+.container-rodape {
+    position: relative;
+    z-index: 1;
+
+    width: min(94%, 1500px);
+
+    margin: 0 auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr 1.5fr;
+
+    gap: 35px;
+}
+
+
+/* Identidade do rodapé */
+
+.identidade-rodape {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding-right: 25px;
+
+    border-right: 1px solid var(--cor-borda);
+}
+
+.imagem-logo-rodape {
+    width: 65px;
+    height: 65px;
+
+    object-fit: contain;
+}
+
+.nome-plataforma-rodape {
+    display: flex;
+    flex-direction: column;
+
+    color: var(--cor-texto-principal);
+
+    font-family: Georgia, serif;
+
+    font-size: 25px;
+    line-height: 1.05;
+}
+
+.nome-plataforma-rodape strong {
+    color: var(--cor-dourado-claro);
+}
+
+
+/* Navegação do rodapé */
+
+.navegacao-rodape,
+.contato-rodape {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+.navegacao-rodape h2,
+.contato-rodape h2 {
+    margin-bottom: 4px;
+
+    font-size: 15px;
+}
+
+.navegacao-rodape a,
+.contato-rodape a {
+    color: var(--cor-texto-secundario);
+
+    font-size: 13px;
+
+    transition: color 0.2s ease;
+}
+
+.navegacao-rodape a:hover,
+.contato-rodape a:hover {
+    color: var(--cor-dourado-claro);
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE — TABLETS
+========================================================= */
+
+@media (max-width: 1100px) {
+
+    .container-cabecalho {
+        gap: 15px;
+    }
+
+    .item-navegacao {
+        padding: 10px 12px;
+    }
+
+    .resumo-perfil-arqueiro {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+    .container-foto-perfil {
+        width: 190px;
+        height: 220px;
+    }
+
+    .acoes-perfil-arqueiro {
+        grid-column: 2;
+        justify-self: start;
+    }
+
+    .estatisticas-gerais-arqueiro {
+        grid-template-columns: repeat(2, minmax(130px, 1fr));
+    }
+
+    .conteudo-historico-perfil {
+        grid-template-columns: 1fr;
+    }
+
+    .painel-sobre-arqueiro {
+        max-width: 100%;
+    }
+
+    .conteudo-ultimo-resultado {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE — CELULARES
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .container-cabecalho {
+        flex-wrap: wrap;
+
+        padding: 12px 0;
+    }
+
+    .identidade-plataforma {
+        gap: 8px;
+    }
+
+    .imagem-logo-plataforma {
+        width: 42px;
+        height: 42px;
+    }
+
+    .nome-plataforma {
+        font-size: 16px;
+    }
+
+    .navegacao-principal {
+        order: 3;
+
+        width: 100%;
+
+        justify-content: center;
+    }
+
+    .item-navegacao {
+        flex: 1;
+
+        padding: 10px 7px;
+
+        font-size: 12px;
+    }
+
+    .item-navegacao img {
+        width: 18px;
+        height: 18px;
+    }
+
+    .botao-entrar {
+        padding: 9px 12px;
+
+        font-size: 13px;
+    }
+
+    .banner-perfil-arqueiro,
+    .conteudo-banner-perfil {
+        min-height: 115px;
+    }
+
+    .titulo-banner-perfil h1 {
+        font-size: 24px;
+    }
+
+    .conteudo-principal-perfil {
+        padding-top: 18px;
+    }
+
+    .resumo-perfil-arqueiro {
+        grid-template-columns: 1fr;
+
+        justify-items: center;
+
+        gap: 18px;
+    }
+
+    .container-foto-perfil {
+        width: min(230px, 75vw);
+        height: 245px;
+    }
+
+    .informacoes-principais-arqueiro {
+        width: 100%;
+
+        text-align: center;
+    }
+
+    .identificacoes-arqueiro {
+        justify-content: center;
+    }
+
+    .estatisticas-gerais-arqueiro {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .acoes-perfil-arqueiro {
+        grid-column: auto;
+        justify-self: center;
+    }
+
+    .navegacao-abas-perfil {
+        overflow-x: auto;
+    }
+
+    .aba-perfil {
+        min-width: 145px;
+
+        padding: 14px 10px;
+
+        font-size: 12px;
+    }
+
+    .aba-perfil img {
+        width: 19px;
+        height: 19px;
+    }
+
+    .cabecalho-secao-perfil h2 {
+        font-size: 19px;
+    }
+
+    .cartao-competicao-arqueiro {
+        grid-template-columns: 75px minmax(0, 1fr) 55px 20px;
+
+        gap: 8px;
+
+        padding: 7px;
+    }
+
+    .imagem-competicao-arqueiro {
+        width: 75px;
+        height: 65px;
+    }
+
+    .informacoes-competicao-arqueiro h3 {
+        font-size: 12px;
+    }
+
+    .detalhes-competicao-arqueiro {
+        gap: 6px;
+    }
+
+    .categoria-competicao {
+        padding: 4px 7px;
+
+        font-size: 9px;
+    }
+
+    .data-competicao {
+        font-size: 10px;
+    }
+
+    .data-competicao img {
+        width: 13px;
+        height: 13px;
+    }
+
+    .posicao-competicao {
+        font-size: 16px;
+    }
+
+    .pontuacao-competicao {
+        font-size: 12px;
+    }
+
+    .resultado-competicao-arqueiro {
+        gap: 3px;
+    }
+
+    .botao-detalhes-competicao {
+        font-size: 22px;
+    }
+
+    .painel-sobre-arqueiro {
+        padding: 13px;
+    }
+
+    .cartao-detalhes-ultimo-resultado {
+        padding: 14px;
+    }
+
+    .cabecalho-ultimo-resultado h3 {
+        font-size: 16px;
+    }
+
+    .resumo-pontuacao-resultado {
+        grid-template-columns: 1fr;
+    }
+
+    .bloco-pontuacao-total,
+    .bloco-estatistica-resultado {
+        min-height: 75px;
+    }
+
+    .lista-pontuacao-series {
+        grid-template-columns: repeat(5, minmax(75px, 1fr));
+
+        overflow-x: auto;
+    }
+
+    .cartao-serie-pontuacao {
+        padding: 11px 5px;
+    }
+
+    .cartao-serie-pontuacao span {
+        font-size: 10px;
+    }
+
+    .cartao-serie-pontuacao strong {
+        font-size: 12px;
+    }
+
+    .container-rodape {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+    }
+
+    .identidade-rodape {
+        padding-right: 0;
+        padding-bottom: 20px;
+
+        border-right: none;
+        border-bottom: 1px solid var(--cor-borda);
+    }
+}

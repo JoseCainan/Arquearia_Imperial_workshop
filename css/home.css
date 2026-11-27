@@ -1,0 +1,1798 @@
+
+/* =========================================================
+   ARQUEARIA IMPERIAL
+   Estilos da página inicial
+   ========================================================= */
+
+
+/* ---------- Configurações gerais ---------- */
+
+:root {
+    --cor-fundo-principal: #0b1118;
+    --cor-fundo-secundario: #111922;
+    --cor-fundo-cartao: #171f28;
+
+    --cor-dourado: #f0b83e;
+    --cor-dourado-claro: #ffd36a;
+    --cor-dourado-escuro: #8f6420;
+
+    --cor-prata: #c5cbd2;
+    --cor-texto-principal: #f4f5f7;
+    --cor-texto-secundario: #c4c8ce;
+
+    --cor-borda: rgba(220, 180, 95, 0.65);
+    --cor-borda-suave: rgba(255, 255, 255, 0.12);
+
+    --fonte-principal: Arial, Helvetica, sans-serif;
+    --fonte-titulo: Georgia, "Times New Roman", serif;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+    background-color: var(--cor-fundo-principal);
+    color: var(--cor-texto-principal);
+    font-family: var(--fonte-principal);
+    min-width: 320px;
+}
+
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+
+button {
+    font: inherit;
+}
+
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+
+/* ---------- Cabeçalho principal ---------- */
+
+.cabecalho-principal {
+    width: 100%;
+    min-height: 80px;
+
+    background: linear-gradient(
+        110deg,
+        #080d12,
+        #101820
+    );
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    position: relative;
+    z-index: 10;
+}
+
+
+.container-cabecalho {
+    width: 100%;
+    max-width: 1500px;
+    min-height: 80px;
+
+    margin: 0 auto;
+    padding: 0 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+
+/* ---------- Marca e logo ---------- */
+
+.marca-plataforma {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    flex-shrink: 0;
+}
+
+
+.imagem-logo-plataforma {
+    width: 64px;
+    height: 64px;
+
+    object-fit: contain;
+}
+
+
+.texto-marca-plataforma {
+    display: flex;
+    flex-direction: column;
+
+    font-family: var(--fonte-titulo);
+    font-size: 25px;
+    line-height: 0.95;
+}
+
+
+.texto-marca-plataforma span:last-child {
+    color: var(--cor-dourado-claro);
+}
+
+
+/* ---------- Navegação principal ---------- */
+
+.navegacao-principal {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    flex: 1;
+    padding-left: 30px;
+
+    border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+
+.item-navegacao {
+    min-height: 42px;
+    padding: 10px 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    color: var(--cor-texto-principal);
+    font-size: 15px;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        color 0.25s ease;
+}
+
+
+.icone-navegacao {
+    width: 23px;
+    height: 23px;
+
+    object-fit: contain;
+}
+
+
+.item-navegacao:hover {
+    background-color: rgba(240, 184, 62, 0.08);
+    border-color: var(--cor-borda);
+    color: var(--cor-dourado-claro);
+}
+
+
+.item-navegacao-ativo {
+    background-color: rgba(240, 184, 62, 0.08);
+    border-color: var(--cor-dourado-escuro);
+
+    color: var(--cor-dourado-claro);
+}
+
+
+/* ---------- Botão de entrada ---------- */
+
+.area-acesso-usuario {
+    display: flex;
+    align-items: center;
+}
+
+
+.botao-entrar {
+    min-height: 42px;
+    padding: 10px 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: 1px solid var(--cor-dourado-escuro);
+    border-radius: 10px;
+
+    background-color: rgba(240, 184, 62, 0.03);
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+.icone-botao-entrar {
+    width: 22px;
+    height: 22px;
+
+    object-fit: contain;
+}
+
+
+.botao-entrar:hover {
+    background-color: rgba(240, 184, 62, 0.12);
+    border-color: var(--cor-dourado-claro);
+}
+
+
+/* =========================================================
+   SEÇÃO DE APRESENTAÇÃO
+   ========================================================= */
+
+.secao-apresentacao {
+    min-height: 340px;
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    overflow: hidden;
+
+    background-color: #101820;
+}
+
+
+/* Imagem de fundo do hero */
+
+.imagem-fundo-apresentacao {
+    position: absolute;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center 48%;
+
+    z-index: 0;
+}
+
+
+/* Camada escura para melhorar a leitura */
+
+.secao-apresentacao::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(5, 10, 14, 0.92) 0%,
+        rgba(5, 10, 14, 0.75) 38%,
+        rgba(5, 10, 14, 0.2) 72%,
+        rgba(5, 10, 14, 0.05) 100%
+    );
+
+    z-index: 1;
+}
+
+
+/* Conteúdo textual do hero */
+
+.conteudo-apresentacao {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 1500px;
+
+    margin: 0 auto;
+    padding: 55px 75px;
+}
+
+
+.subtitulo-apresentacao {
+    display: inline-block;
+
+    margin-bottom: 12px;
+
+    color: var(--cor-dourado-claro);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+}
+
+
+.titulo-apresentacao {
+    margin-bottom: 14px;
+
+    font-family: var(--fonte-titulo);
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 400;
+    line-height: 1.05;
+
+    color: #ffffff;
+}
+
+
+.descricao-apresentacao {
+    max-width: 490px;
+
+    color: #e3e5e8;
+
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+
+/* Botões do hero */
+
+.acoes-apresentacao {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+
+    margin-top: 25px;
+}
+
+
+.botao-apresentacao {
+    min-height: 48px;
+    padding: 12px 24px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    border: 1px solid var(--cor-dourado-escuro);
+    border-radius: 11px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.icone-botao-apresentacao {
+    width: 22px;
+    height: 22px;
+
+    object-fit: contain;
+}
+
+
+.botao-ver-torneios {
+    background: linear-gradient(
+        135deg,
+        #ffd36a,
+        #e8aa31
+    );
+
+    color: #11151a;
+    border-color: #e9b33c;
+}
+
+
+.botao-ver-torneios:hover {
+    background: linear-gradient(
+        135deg,
+        #ffe08b,
+        #f3bd4b
+    );
+
+    transform: translateY(-2px);
+}
+
+
+.botao-meu-perfil {
+    background-color: rgba(5, 10, 14, 0.55);
+    color: #ffffff;
+}
+
+
+.botao-meu-perfil .icone-botao-apresentacao {
+    filter: none;
+}
+
+
+.botao-meu-perfil:hover {
+    background-color: rgba(240, 184, 62, 0.12);
+    color: var(--cor-dourado-claro);
+}
+
+
+/* =========================================================
+   SEÇÕES DE CONTEÚDO
+   ========================================================= */
+
+.container-secao {
+    width: 100%;
+    max-width: 1500px;
+
+    margin: 0 auto;
+    padding: 30px 40px;
+}
+
+
+.secao-torneios {
+    background: linear-gradient(
+        110deg,
+        #101820,
+        #0c131a
+    );
+
+    border-bottom: 1px solid var(--cor-borda-suave);
+}
+
+
+.cabecalho-secao {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    margin-bottom: 24px;
+}
+
+
+.grupo-titulo-secao {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+
+.icone-titulo-secao {
+    width: 30px;
+    height: 30px;
+
+    object-fit: contain;
+}
+
+
+.titulo-secao {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+
+.link-ver-todos-torneios {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--cor-dourado-claro);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: color 0.2s ease;
+}
+
+
+.link-ver-todos-torneios:hover {
+    color: #ffffff;
+}
+
+
+.icone-link-ver-todos {
+    width: 18px;
+    height: 18px;
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   CARTÕES DE TORNEIO
+   ========================================================= */
+
+.lista-torneios-destaque {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+
+.cartao-torneio {
+    min-height: 150px;
+
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    overflow: hidden;
+
+    border: 1px solid var(--cor-borda);
+    border-radius: 15px;
+
+    background: linear-gradient(
+        120deg,
+        #1b242d,
+        #131a21
+    );
+
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.cartao-torneio:hover {
+    border-color: var(--cor-dourado-claro);
+    transform: translateY(-3px);
+}
+
+
+/* Área de imagem dos torneios */
+
+.imagem-torneio-pontuacao,
+.imagem-torneio-combate {
+    width: 145px;
+    min-width: 145px;
+    height: 150px;
+
+    background-color: #202b35;
+    background-size: cover;
+    background-position: center;
+
+    position: relative;
+}
+
+
+/*
+   Quando as imagens dos torneios estiverem disponíveis,
+   podemos adicioná-las aqui com background-image.
+*/
+
+
+.imagem-torneio-pontuacao {
+    background-image: linear-gradient(
+        135deg,
+        #1c3546,
+        #101820
+    );
+}
+
+
+.imagem-torneio-combate {
+    background-image: linear-gradient(
+        135deg,
+        #253b2d,
+        #101820
+    );
+}
+
+
+/* Conteúdo do cartão */
+
+.conteudo-cartao-torneio {
+    flex: 1;
+    min-width: 0;
+
+    padding: 15px 0;
+}
+
+
+.categoria-torneio {
+    width: fit-content;
+
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 5px 12px;
+    margin-bottom: 10px;
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+.icone-categoria-torneio {
+    width: 16px;
+    height: 16px;
+
+    object-fit: contain;
+}
+
+
+.categoria-pontuacao {
+    background-color: rgba(222, 173, 57, 0.2);
+    color: #ffe09a;
+}
+
+
+.categoria-combate {
+    background-color: rgba(177, 63, 63, 0.3);
+    color: #ffcccc;
+}
+
+
+.titulo-cartao-torneio {
+    margin-bottom: 12px;
+
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+
+.informacoes-torneio {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+.informacao-torneio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--cor-texto-secundario);
+
+    font-size: 13px;
+}
+
+
+.icone-informacao-torneio {
+    width: 17px;
+    height: 17px;
+
+    object-fit: contain;
+}
+
+
+/* Botão de detalhes */
+
+.botao-detalhes-torneio {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+
+    margin-right: 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--cor-dourado-escuro);
+    border-radius: 10px;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+.botao-detalhes-torneio:hover {
+    background-color: rgba(240, 184, 62, 0.15);
+    border-color: var(--cor-dourado-claro);
+}
+
+
+.icone-detalhes-torneio {
+    width: 20px;
+    height: 20px;
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   RANKING DOS ARQUEIROS
+   ========================================================= */
+
+.secao-ranking-arqueiros {
+    background: linear-gradient(
+        110deg,
+        #151d26,
+        #10171f
+    );
+
+    border-bottom: 1px solid var(--cor-borda-suave);
+}
+
+
+.cabecalho-ranking {
+    margin-bottom: 25px;
+}
+
+
+.grupo-titulo-ranking {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+}
+
+
+.icone-titulo-ranking {
+    width: 34px;
+    height: 34px;
+
+    object-fit: contain;
+}
+
+
+.textos-titulo-ranking {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+.titulo-ranking {
+    font-size: 27px;
+    font-weight: 700;
+}
+
+
+.descricao-ranking {
+    color: var(--cor-texto-secundario);
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+
+/* Carrossel */
+
+.carrossel-ranking-arqueiros {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+
+
+.lista-arqueiros-ranking {
+    display: flex;
+    flex: 1;
+    gap: 14px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+
+    padding: 10px 4px;
+}
+
+
+
+/* Cartões individuais */
+
+.cartao-arqueiro-ranking {
+    min-width: 0;
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 13px;
+
+    background: linear-gradient(
+        160deg,
+        #202a34,
+        #111820
+    );
+
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+
+.cartao-arqueiro-ranking:hover {
+    border-color: var(--cor-dourado-claro);
+    transform: translateY(-4px);
+}
+
+
+.cartao-ranking-primeiro {
+    border: 2px solid var(--cor-dourado);
+}
+
+
+/* Fotos dos arqueiros */
+
+
+
+.imagem-arqueiro-ranking {
+    width: 100%;
+    height: 175px;
+
+    object-fit: cover;
+    object-position: center 25%;
+
+    display: block;
+    border-radius: 12px 12px 0 0;
+}
+
+
+
+/*
+   As fotos dos arqueiros serão adicionadas posteriormente.
+   Cada cartão possui uma classe específica para facilitar.
+*/
+
+
+.imagem-lucas-almeida {
+    background-image: linear-gradient(
+        135deg,
+        #30402e,
+        #172029
+    );
+}
+
+
+.imagem-samira-ravila {
+    background-image: linear-gradient(
+        135deg,
+        #37402f,
+        #172029
+    );
+}
+
+
+.imagem-rafael-torres {
+    background-image: linear-gradient(
+        135deg,
+        #34434b,
+        #172029
+    );
+}
+
+
+.imagem-isis-vitoria {
+    background-image: linear-gradient(
+        135deg,
+        #3a4535,
+        #172029
+    );
+}
+
+
+.imagem-henrique-costa {
+    background-image: linear-gradient(
+        135deg,
+        #3d4434,
+        #172029
+    );
+}
+
+
+/* Informações dos arqueiros */
+
+.informacoes-arqueiro-ranking {
+    padding: 12px 14px 15px;
+}
+
+
+.posicao-arqueiro-ranking {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+
+    margin-bottom: 8px;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+
+.icone-posicao-ranking {
+    width: 22px;
+    height: 22px;
+
+    object-fit: contain;
+}
+
+
+.nome-arqueiro-ranking {
+    margin-bottom: 10px;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.pontuacao-arqueiro-ranking {
+    color: var(--cor-dourado-claro);
+
+    font-size: 19px;
+    font-weight: 700;
+}
+
+
+/* Botões laterais do ranking */
+
+.botao-navegacao-ranking {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--cor-dourado-escuro);
+    border-radius: 50%;
+
+    background-color: rgba(255, 255, 255, 0.04);
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+
+.botao-navegacao-ranking:hover {
+    background-color: rgba(240, 184, 62, 0.15);
+    border-color: var(--cor-dourado-claro);
+}
+
+
+.icone-navegacao-ranking {
+    width: 20px;
+    height: 20px;
+
+    object-fit: contain;
+}
+
+
+/* =========================================================
+   RODAPÉ
+   ========================================================= */
+
+.rodape-principal {
+    min-height: 190px;
+
+    position: relative;
+    overflow: hidden;
+
+    background: linear-gradient(
+        110deg,
+        #080d12,
+        #111922
+    );
+
+    border-top: 1px solid var(--cor-borda-suave);
+}
+
+
+.container-rodape {
+    width: 100%;
+    max-width: 1500px;
+    min-height: 190px;
+
+    margin: 0 auto;
+    padding: 35px 55px;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.8fr 1.4fr;
+    gap: 45px;
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* Marca do rodapé */
+
+.marca-rodape {
+    display: flex;
+    align-items: center;
+
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+.link-marca-rodape {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+
+.imagem-logo-rodape {
+    width: 75px;
+    height: 75px;
+
+    object-fit: contain;
+}
+
+
+.texto-marca-rodape {
+    display: flex;
+    flex-direction: column;
+
+    font-family: var(--fonte-titulo);
+    font-size: 25px;
+    line-height: 0.95;
+}
+
+
+.texto-marca-rodape span:last-child {
+    color: var(--cor-dourado-claro);
+}
+
+
+/* Colunas do rodapé */
+
+.navegacao-rodape,
+.informacoes-institucionais-rodape {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+
+.titulo-coluna-rodape {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+
+.lista-links-rodape {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.link-rodape {
+    width: fit-content;
+
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+
+    transition: color 0.2s ease;
+}
+
+
+.link-rodape:hover {
+    color: var(--cor-dourado-claro);
+}
+
+
+/* Informações institucionais */
+
+.lista-informacoes-rodape {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+.item-informacao-rodape {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--cor-texto-secundario);
+    font-size: 13px;
+
+    transition: color 0.2s ease;
+}
+
+
+.item-informacao-rodape:hover {
+    color: var(--cor-dourado-claro);
+}
+
+
+.icone-informacao-rodape {
+    width: 19px;
+    height: 19px;
+
+    object-fit: contain;
+}
+
+
+/* Arqueiro decorativo */
+
+.imagem-decorativa-rodape {
+    position: absolute;
+
+    width: 330px;
+    height: auto;
+
+    right: 0;
+    bottom: -35px;
+
+    object-fit: contain;
+
+    opacity: 0.9;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+
+/* =========================================================
+   AJUSTES DE COMPACTAÇÃO DA PÁGINA
+   ========================================================= */
+
+
+/* ---------- Cabeçalho ---------- */
+
+.cabecalho-principal,
+.container-cabecalho {
+    min-height: 68px;
+}
+
+.container-cabecalho {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.imagem-logo-plataforma {
+    width: 55px;
+    height: 55px;
+}
+
+
+/* ---------- Apresentação ---------- */
+
+.secao-apresentacao {
+    min-height: 290px;
+}
+
+.conteudo-apresentacao {
+    padding-top: 35px;
+    padding-bottom: 35px;
+}
+
+.titulo-apresentacao {
+    font-size: clamp(36px, 4vw, 50px);
+    margin-bottom: 10px;
+}
+
+.descricao-apresentacao {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.acoes-apresentacao {
+    margin-top: 18px;
+}
+
+.botao-apresentacao {
+    min-height: 42px;
+    padding: 10px 20px;
+}
+
+
+/* ---------- Espaçamento das seções ---------- */
+
+.container-secao {
+    padding-top: 22px;
+    padding-bottom: 22px;
+}
+
+.cabecalho-secao {
+    margin-bottom: 17px;
+}
+
+.titulo-secao {
+    font-size: 25px;
+}
+
+
+/* ---------- Cartões de torneios ---------- */
+
+.cartao-torneio {
+    min-height: 125px;
+}
+
+.imagem-torneio-pontuacao,
+.imagem-torneio-combate {
+    height: 125px;
+    width: 125px;
+    min-width: 125px;
+}
+
+.conteudo-cartao-torneio {
+    padding: 10px 0;
+}
+
+.categoria-torneio {
+    margin-bottom: 7px;
+    padding: 4px 10px;
+}
+
+.titulo-cartao-torneio {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.informacoes-torneio {
+    gap: 6px;
+}
+
+
+/* ---------- Ranking ---------- */
+
+.cabecalho-ranking {
+    margin-bottom: 18px;
+}
+
+.titulo-ranking {
+    font-size: 24px;
+}
+
+.descricao-ranking {
+    font-size: 13px;
+}
+
+.lista-arqueiros-ranking {
+    gap: 12px;
+}
+
+.imagem-arqueiro-ranking {
+    height: 140px;
+}
+
+.informacoes-arqueiro-ranking {
+    padding: 10px 12px;
+}
+
+.nome-arqueiro-ranking {
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+.pontuacao-arqueiro-ranking {
+    font-size: 17px;
+}
+
+
+/* ---------- Rodapé ---------- */
+
+.rodape-principal {
+    min-height: 170px;
+}
+
+.container-rodape {
+    min-height: 170px;
+    padding-top: 25px;
+    padding-bottom: 25px;
+}
+
+
+/* Sobe o arqueiro para ele não ficar cortado */
+
+.imagem-decorativa-rodape {
+    bottom: 0;
+    width: 300px;
+}
+
+
+/* =========================================================
+   AJUSTES PARA TELAS MENORES
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+    .secao-apresentacao {
+        min-height: 300px;
+    }
+
+    .container-secao {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .imagem-decorativa-rodape {
+        bottom: 0;
+        width: 230px;
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .secao-apresentacao {
+        min-height: 340px;
+    }
+
+    .conteudo-apresentacao {
+        padding-top: 28px;
+        padding-bottom: 28px;
+    }
+
+    .container-secao {
+        padding-top: 18px;
+        padding-bottom: 18px;
+    }
+
+    .imagem-decorativa-rodape {
+        bottom: 0;
+        width: 190px;
+    }
+
+}
+
+
+/* =========================================================
+   CARROSSEL INTERATIVO DO RANKING
+   ========================================================= */
+
+.carrossel-ranking-arqueiros {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+}
+
+
+/* Área que contém os cards */
+
+.lista-arqueiros-ranking {
+    display: flex;
+    flex: 1;
+    gap: 14px;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+
+/* Esconde a barra de rolagem no Chrome, Edge e Safari */
+
+.lista-arqueiros-ranking::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* Cada card mantém seu tamanho */
+
+.cartao-arqueiro-ranking {
+    flex: 0 0 210px;
+    scroll-snap-align: start;
+}
+
+
+/* Botões laterais */
+
+.botao-navegacao-ranking {
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+
+/* Telas menores */
+
+@media (max-width: 800px) {
+
+    .cartao-arqueiro-ranking {
+        flex-basis: 190px;
+    }
+
+}
+
+
+@media (max-width: 550px) {
+
+    .cartao-arqueiro-ranking {
+        flex-basis: 160px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+
+
+/* Tablets e telas intermediárias */
+
+@media (max-width: 1100px) {
+
+    .container-cabecalho {
+        padding: 0 25px;
+        gap: 18px;
+    }
+
+
+    .navegacao-principal {
+        gap: 8px;
+        padding-left: 18px;
+    }
+
+
+    .item-navegacao {
+        padding: 9px 12px;
+        font-size: 14px;
+    }
+
+
+    .container-secao {
+        padding: 28px 25px;
+    }
+
+
+    .lista-arqueiros-ranking {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+
+    .cartao-arqueiro-ranking:nth-child(n + 4) {
+        display: none;
+    }
+
+
+    .container-rodape {
+        padding: 30px;
+        gap: 25px;
+    }
+
+}
+
+
+/* Tablets menores */
+
+@media (max-width: 800px) {
+
+    .cabecalho-principal {
+        min-height: auto;
+    }
+
+
+    .container-cabecalho {
+        min-height: 75px;
+
+        flex-wrap: wrap;
+        padding: 15px 20px;
+    }
+
+
+    .imagem-logo-plataforma {
+        width: 55px;
+        height: 55px;
+    }
+
+
+    .texto-marca-plataforma {
+        font-size: 21px;
+    }
+
+
+    .navegacao-principal {
+        order: 3;
+
+        width: 100%;
+        flex-basis: 100%;
+
+        justify-content: center;
+
+        padding: 12px 0 0;
+        border-left: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+
+    .area-acesso-usuario {
+        margin-left: auto;
+    }
+
+
+    .secao-apresentacao {
+        min-height: 350px;
+    }
+
+
+    .conteudo-apresentacao {
+        padding: 45px 35px;
+    }
+
+
+    .titulo-apresentacao {
+        font-size: 42px;
+    }
+
+
+    .lista-torneios-destaque {
+        grid-template-columns: 1fr;
+    }
+
+
+    .container-rodape {
+        grid-template-columns: 1fr 1fr;
+    }
+
+
+    .marca-rodape {
+        grid-column: 1 / -1;
+
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+
+        padding-bottom: 20px;
+    }
+
+}
+
+
+/* Celulares */
+
+@media (max-width: 550px) {
+
+    .container-cabecalho {
+        padding: 12px 15px;
+    }
+
+
+    .texto-marca-plataforma {
+        font-size: 18px;
+    }
+
+
+    .imagem-logo-plataforma {
+        width: 45px;
+        height: 45px;
+    }
+
+
+    .botao-entrar {
+        padding: 9px 12px;
+        font-size: 13px;
+    }
+
+
+    .navegacao-principal {
+        gap: 5px;
+    }
+
+
+    .item-navegacao {
+        padding: 9px 10px;
+        gap: 6px;
+
+        font-size: 12px;
+    }
+
+
+    .icone-navegacao {
+        width: 19px;
+        height: 19px;
+    }
+
+
+    .secao-apresentacao {
+        min-height: 390px;
+    }
+
+
+    .imagem-fundo-apresentacao {
+        object-position: 65% center;
+    }
+
+
+    .secao-apresentacao::before {
+        background: linear-gradient(
+            90deg,
+            rgba(5, 10, 14, 0.92),
+            rgba(5, 10, 14, 0.65)
+        );
+    }
+
+
+    .conteudo-apresentacao {
+        padding: 35px 20px;
+    }
+
+
+    .subtitulo-apresentacao {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
+
+    .titulo-apresentacao {
+        font-size: 35px;
+    }
+
+
+    .descricao-apresentacao {
+        font-size: 14px;
+    }
+
+
+    .acoes-apresentacao {
+        gap: 12px;
+    }
+
+
+    .botao-apresentacao {
+        padding: 11px 15px;
+        font-size: 13px;
+    }
+
+
+    .container-secao {
+        padding: 25px 15px;
+    }
+
+
+    .titulo-secao {
+        font-size: 21px;
+    }
+
+
+    .icone-titulo-secao {
+        width: 25px;
+        height: 25px;
+    }
+
+
+    .cabecalho-secao {
+        align-items: flex-start;
+    }
+
+
+    .link-ver-todos-torneios {
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+
+    .cartao-torneio {
+        gap: 12px;
+        min-height: 135px;
+    }
+
+
+    .imagem-torneio-pontuacao,
+    .imagem-torneio-combate {
+        width: 95px;
+        min-width: 95px;
+        height: 135px;
+    }
+
+
+    .conteudo-cartao-torneio {
+        padding: 10px 0;
+    }
+
+
+    .titulo-cartao-torneio {
+        font-size: 13px;
+    }
+
+
+    .informacao-torneio {
+        font-size: 11px;
+        gap: 6px;
+    }
+
+
+    .icone-informacao-torneio {
+        width: 14px;
+        height: 14px;
+    }
+
+
+    .botao-detalhes-torneio {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+
+        margin-right: 8px;
+    }
+
+
+    .titulo-ranking {
+        font-size: 21px;
+    }
+
+
+    .descricao-ranking {
+        font-size: 12px;
+    }
+
+
+    .lista-arqueiros-ranking {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+
+    .cartao-arqueiro-ranking:nth-child(n + 3) {
+        display: none;
+    }
+
+
+    .imagem-arqueiro-ranking {
+        height: 145px;
+    }
+
+
+    .nome-arqueiro-ranking {
+        font-size: 13px;
+    }
+
+
+    .pontuacao-arqueiro-ranking {
+        font-size: 16px;
+    }
+
+
+    .botao-navegacao-ranking {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+    }
+
+
+    .container-rodape {
+        grid-template-columns: 1fr;
+        gap: 25px;
+
+        padding: 30px 20px;
+    }
+
+
+    .marca-rodape {
+        grid-column: auto;
+    }
+
+
+    .imagem-logo-rodape {
+        width: 60px;
+        height: 60px;
+    }
+
+
+    .texto-marca-rodape {
+        font-size: 21px;
+    }
+
+
+    .imagem-decorativa-rodape {
+        width: 220px;
+        opacity: 0.35;
+    }
+
+}
